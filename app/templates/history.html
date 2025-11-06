@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="history-container">
+    <h2>История расчетов</h2>
+
+    {% if rows %}
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th>Дата и время</th>
+                <th>ERD (мм)</th>
+                <th>Спиц</th>
+                <th>Кросс</th>
+                <th>Левая (мм)</th>
+                <th>Правая (мм)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                <td>{{ "%.1f"|format(row.erd) }}</td>
+                <td>{{ row.total_spokes }}</td>
+                <td>{{ row.cross }}</td>
+                <td>{{ "%.2f"|format(row.spoke_length_left) }}</td>
+                <td>{{ "%.2f"|format(row.spoke_length_right) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <p>История расчетов пуста</p>
+        <a href="/" class="button">Сделать первый расчет</a>
+    </div>
+    {% endif %}
+
+    <div class="actions">
+        <a href="/" class="button">Вернуться к расчету</a>
+    </div>
+</div>
+{% endblock %}

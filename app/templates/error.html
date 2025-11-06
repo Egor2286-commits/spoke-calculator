@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="error-container">
+    <h2>Ошибка</h2>
+    
+    <div class="error-message">
+        <p>{{ error }}</p>
+    </div>
+
+    <div class="actions">
+        <a href="/" class="button">Вернуться к расчету</a>
+        <a href="/history" class="button">Посмотреть историю</a>
+    </div>
+</div>
+{% endblock %}

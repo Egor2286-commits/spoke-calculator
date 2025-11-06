@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2>🎯 Калькулятор длины спиц</h2>
+    <p class="subtitle">Введите параметры колеса для расчета длины спиц:</p>
+
+    <form action="/result" method="post" class="calculation-form">
+        <div class="form-columns">
+            <div class="form-column">
+                <div class="form-group">
+                    <label for="erd">📏 ERD (Effective Rim Diameter, мм):</label>
+                    <input type="number" step="0.01" name="erd" id="erd" required min="0.01" placeholder="Например: 622.0">
+                </div>
+
+                <div class="form-group">
+                    <label for="flange_diameter_left">⚙️ Диаметр левого фланца (мм):</label>
+                    <input type="number" step="0.01" name="flange_diameter_left" id="flange_diameter_left" required min="0.01" placeholder="Например: 45.0">
+                </div>
+
+                <div class="form-group">
+                    <label for="flange_diameter_right">⚙️ Диаметр правого фланца (мм):</label>
+                    <input type="number" step="0.01" name="flange_diameter_right" id="flange_diameter_right" required min="0.01" placeholder="Например: 45.0">
+                </div>
+            </div>
+
+            <div class="form-column">
+                <div class="form-group">
+                    <label for="flange_distance_left">📐 Расстояние до левого фланца (мм):</label>
+                    <input type="number" step="0.01" name="flange_distance_left" id="flange_distance_left" required min="0" placeholder="Например: 20.0">
+                </div>
+
+                <div class="form-group">
+                    <label for="flange_distance_right">📐 Расстояние до правого фланца (мм):</label>
+                    <input type="number" step="0.01" name="flange_distance_right" id="flange_distance_right" required min="0" placeholder="Например: 20.0">
+                </div>
+
+                <div class="form-group">
+                    <label for="total_spokes">🔢 Количество спиц:</label>
+                    <input type="number" name="total_spokes" id="total_spokes" required min="1" placeholder="Например: 32">
+                </div>
+
+                <div class="form-group">
+                    <label for="cross">🔄 Кросс (количество пересечений):</label>
+                    <input type="number" name="cross" id="cross" required min="0" placeholder="Например: 3">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">🎯 Рассчитать длину спиц</button>
+    </form>
+
+    <div class="info-box">
+        <h3>📖 Справка:</h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-icon">🎯</span>
+                <div>
+                    <strong>ERD</strong> - эффективный диаметр обода (расстояние между противоположными отверстиями под спицы)
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">🔄</span>
+                <div>
+                    <strong>Кросс</strong> - сколько раз спица пересекает другие спицы (0, 1, 2, 3...)
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">⚠️</span>
+                <div>
+                    <strong>Кросс должен быть меньше</strong> количества спиц
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">🔢</span>
+                <div>
+                    <strong>Количество спиц должно быть четным</strong> (32, 36, 40 и т.д.)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.form-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 1.1em;
+}
+
+.form-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group input {
+    padding: 12px 15px;
+    border: 2px solid #e1e8ed;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 1rem 0;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.info-box {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-top: 2rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+}
+
+.info-icon {
+    font-size: 1.2em;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .form-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .form-container {
+        padding: 1rem;
+        margin: 1rem 0;
+    }
+}
+</style>
+{% endblock %}
